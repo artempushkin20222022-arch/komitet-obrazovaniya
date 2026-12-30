@@ -119,6 +119,22 @@ html[data-motion=paused] .hero-robot .robot-arm-right,html[data-motion=paused] .
 }
 @media(max-width:355px){.welcome h1{font-size:25px}.hero-visual{height:187px;min-height:187px}.hero-robot{width:220px;height:195px}.hero-visual .orbit-tag.first{font-size:10px;max-width:96px;left:0;top:22px}.hero-visual .orbit-tag.second{font-size:10px;max-width:100px;right:-4px;bottom:6px}.dest-selector{grid-template-columns:1fr}.dest-option{min-height:70px;padding:12px 14px}.form-section-title{font-size:16px;line-height:1.4}.form-section-title .step-number{width:28px;min-width:28px;height:28px}.form-section-title{gap:8px}}
 </style>
+<style>
+.faq-login{
+  display:flex;align-items:center;justify-content:center;
+  width:min(100%,250px);min-height:44px;margin:12px 0 4px;padding:10px 16px;
+  border:0;border-radius:14px;background:linear-gradient(25deg,#735de7,#927cf5);
+  color:#fff;font-size:14px;font-weight:600;line-height:1.35;text-align:center;text-decoration:none;
+  box-shadow:0 3px 7px #543eb51a;transition:transform .18s,box-shadow .18s;
+}
+@media(hover:hover){.faq-login:hover{transform:translateY(-1px);box-shadow:0 5px 11px #543eb528}}
+.faq-login:active{transform:scale(.98);box-shadow:0 1px 3px #543eb51a}
+.faq-login[href="https://myschool.mosreg.ru"]{margin-bottom:2px}
+.faq-login:focus-visible{outline:3px solid #b784ef;outline-offset:4px}
+@keyframes faq-button-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.faq-body.show .faq-login{animation:faq-button-appear .3s ease-out}
+@media(prefers-reduced-motion:reduce){.faq-login{transition:none;animation:none!important}}
+</style>
 </head>
 <body>
   <header class="site-header"><div class="header-inner">
@@ -288,7 +304,7 @@ const faqs = [
       {
         category: "Электронный дневник",
         question: "Вход во ФГИС «Моя школа»",
-        answer: "Авторизация в системе «Моя школа» выполняется с использованием подтвержденной учетной записи Госуслуг (ЕСИА):\nhttps://myschool.mosreg.ru\n\nЕсли дневник не открывается, обратитесь к классному руководителю для сверки СНИЛС ребенка в базе школы."
+        answer: "Авторизация в системе «Моя школа» выполняется с использованием подтвержденной учетной записи Госуслуг (ЕСИА):\nhttps://myschool.mosreg.ru\nЕсли дневник не открывается, обратитесь к классному руководителю для сверки СНИЛС ребенка в базе школы."
       },
       {
         category: "Психологическая помощь",
@@ -456,9 +472,14 @@ function appealToSchool(id) {
   switchTab('appeal'); setDestination('school'); document.getElementById('schoolSelect').value = school.shortName;
   document.getElementById('section-appeal').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+function formatFaqAnswer(answer) {
+  return escapeHtml(answer)
+    .replace('https://rcoi50.ru/.', '<a class="faq-login" href="https://rcoi50.ru/" target="_blank" rel="noopener noreferrer">Портал РЦОИ МО</a>')
+    .replace('https://myschool.mosreg.ru', '<a class="faq-login" href="https://myschool.mosreg.ru" target="_blank" rel="noopener noreferrer">Войти в «Мою школу»</a>');
+}
 function renderFaqs(list) {
   const container = document.getElementById('faqListContainer');
-  container.innerHTML = !list.length ? '<div class="empty-state">По вашему запросу ничего не найдено.</div>' : list.map((item, i) => `<article class="faq-item"><button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-ans-${i}"><span><span class="faq-tag">${escapeHtml(item.category)}</span><span class="faq-question-text">${escapeHtml(item.question)}</span></span><svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-body" id="faq-ans-${i}">${escapeHtml(item.answer)}</div></article>`).join('');
+  container.innerHTML = !list.length ? '<div class="empty-state">По вашему запросу ничего не найдено.</div>' : list.map((item, i) => `<article class="faq-item"><button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-ans-${i}"><span><span class="faq-tag">${escapeHtml(item.category)}</span><span class="faq-question-text">${escapeHtml(item.question)}</span></span><svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-body" id="faq-ans-${i}">${formatFaqAnswer(item.answer)}</div></article>`).join('');
   container.querySelectorAll('.faq-header').forEach(button => button.addEventListener('click', () => {
     const open = button.getAttribute('aria-expanded') !== 'true'; button.setAttribute('aria-expanded', String(open)); button.nextElementSibling.classList.toggle('show', open); button.querySelector('svg').classList.toggle('rotate', open);
   }));
@@ -605,3 +626,4 @@ document.addEventListener('visibilitychange', () => { document.documentElement.d
 </script>
 </body>
 </html>
+
