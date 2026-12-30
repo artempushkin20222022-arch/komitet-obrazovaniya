@@ -209,7 +209,7 @@ html[data-motion=paused] .hero-robot .robot-arm-right,html[data-motion=paused] .
       document.getElementById('identityMessage').textContent = message;
       const badge = document.getElementById('userBadge');
       badge.className = 'user-profile-badge' + (kind === 'verified' ? ' linked' : '');
-      badge.textContent = kind === 'verified' && identity ? 'MAX · id_' + identity.userId : 'MAX · ' + (kind === 'loading' ? 'подключение' : 'не подтверждён');
+      badge.textContent = kind === 'verified' && identity ? 'MAX · ID MAX подтверждён' : 'MAX · ' + (kind === 'loading' ? 'подключение' : 'не подтверждён');
       document.getElementById('identityRetry').hidden = kind === 'verified' || kind === 'loading';
       document.getElementById('submitBtn').disabled = !identity || submitting;
       document.getElementById('connectionLabel').textContent = kind === 'verified' ? 'MAX подключён' : 'Электронная приёмная';
